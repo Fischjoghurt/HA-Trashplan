@@ -26,6 +26,10 @@
           "abfalltypen": "Waste types"
         }
       },
+      "names": {
+        "title": "Names",
+        "description": "What should the waste types be called in the calendar and sensor? Empty fields keep the AWB name."
+      },
       "intervals": {
         "title": "Interval",
         "description": "Which collections should be added? 1 = every, 2 = every second, 3 = every third and so on."
@@ -55,6 +59,10 @@
         "data": {
           "abfalltypen": "Waste types"
         }
+      },
+      "names": {
+        "title": "Names",
+        "description": "What should the waste types be called in the calendar and sensor? Empty fields keep the AWB name."
       },
       "intervals": {
         "title": "Interval",

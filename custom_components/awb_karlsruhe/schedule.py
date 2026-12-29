@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Iterable, Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date, datetime
 from typing import Any
 
@@ -81,7 +81,7 @@ def every_nth(days: list[date], interval: int, start: date | None) -> list[date]
 def apply_settings(
     items: list[Collection], settings: Mapping[str, Mapping[str, Any]]
 ) -> list[Collection]:
-    """Nur gewählte Abfalltypen im jeweils gewählten Rhythmus behalten."""
+    """Gewählte Abfalltypen im gewählten Rhythmus und mit eigenem Namen liefern."""
     allowed: set[tuple[str, date]] = set()
     for waste_type, config in settings.items():
         start = config.get("start")
@@ -91,7 +91,11 @@ def apply_settings(
             date.fromisoformat(start) if start else None,
         )
         allowed.update((waste_type, day) for day in days)
-    return [c for c in items if (c.type, c.day) in allowed]
+    return [
+        replace(c, type=settings[c.type].get("name") or c.type)
+        for c in items
+        if (c.type, c.day) in allowed
+    ]
 
 
 def describe(types: list[str], days: int) -> str:

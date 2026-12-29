@@ -34,6 +34,7 @@ from .const import (
     CONF_CITY,
     CONF_HOUSE_NUMBER,
     CONF_INTERVAL,
+    CONF_NAME,
     CONF_START,
     CONF_STREET,
     CONF_SUFFIX,
@@ -64,7 +65,7 @@ def _format_day(day: date) -> str:
 
 
 class _WasteTypeSteps:
-    """Schritte Abfalltypen -> Rhythmus -> Starttermin für beide Dialoge."""
+    """Schritte Abfalltypen -> Namen -> Rhythmus -> Starttermin für beide Dialoge."""
 
     _collections: list[Collection]
     _previous: dict[str, dict[str, Any]]
@@ -84,7 +85,7 @@ class _WasteTypeSteps:
                     t: {CONF_INTERVAL: self._previous.get(t, {}).get(CONF_INTERVAL, 1)}
                     for t in user_input[CONF_TYPES]
                 }
-                return await self.async_step_intervals()
+                return await self.async_step_names()
             errors[CONF_TYPES] = "no_types"
         found = {c.type for c in self._collections}
         types = sorted(found | self._previous.keys())
@@ -101,6 +102,23 @@ class _WasteTypeSteps:
                 }
             ),
             errors=errors,
+        )
+
+    async def async_step_names(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Je Typ einen eigenen Namen vergeben; leer bedeutet Originalname."""
+        if user_input is not None:
+            for waste_type, config in self._settings.items():
+                name = user_input.get(waste_type, "").strip()
+                if name and name != waste_type:
+                    config[CONF_NAME] = name
+            return await self.async_step_intervals()
+        schema = vol.Schema({vol.Optional(t): TextSelector() for t in self._settings})
+        names = {t: self._previous.get(t, {}).get(CONF_NAME, t) for t in self._settings}
+        return self.async_show_form(
+            step_id="names",
+            data_schema=self.add_suggested_values_to_schema(schema, names),
         )
 
     async def async_step_intervals(

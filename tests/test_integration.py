@@ -65,9 +65,11 @@ async def to_types(hass):
     return await step(hass, result, {"strasse": "Ahornstr.", "hausnummer": "1 a"})
 
 
-async def set_up(hass, intervals, start=None):
+async def set_up(hass, intervals, start=None, names=None):
     result = await to_types(hass)
     result = await step(hass, result, {"abfalltypen": list(intervals)})
+    assert result["step_id"] == "names"
+    result = await step(hass, result, names or {})
     assert result["step_id"] == "intervals"
     result = await step(hass, result, intervals)
     if start:
@@ -174,6 +176,7 @@ async def test_options(hass, awb):
     result = await step(hass, result, {"abfalltypen": []}, options)
     assert result["errors"] == {"abfalltypen": "no_types"}
     result = await step(hass, result, {"abfalltypen": ["Bio", "Restabfall"]}, options)
+    result = await step(hass, result, {}, options)
     result = await step(hass, result, {"Bio": 1, "Restabfall": 2}, options)
     assert result["step_id"] == "start"
     (key,) = result["data_schema"].schema
@@ -185,6 +188,42 @@ async def test_options(hass, awb):
     assert ("Bio", "2027-01-04") in found
     assert ("Restabfall", "2027-01-08") in found
     assert ("Restabfall", "2027-01-22") not in found
+
+
+async def test_custom_names(hass, awb):
+    entry = await set_up(
+        hass,
+        {"Restabfall": 2, "Bio": 1},
+        {"Restabfall": "2027-01-22"},
+        {"Restabfall": " Graue Tonne ", "Bio": "Bio"},
+    )
+    assert entry.options["abfalltypen"]["Restabfall"]["name"] == "Graue Tonne"
+    assert "name" not in entry.options["abfalltypen"]["Bio"]
+    found = await events(hass)
+    assert ("Graue Tonne", "2027-01-22") in found
+    assert {name for name, _ in found} == {"Graue Tonne", "Bio"}
+    attributes = state_of(hass, "sensor").attributes
+    assert attributes["termine_je_typ"]["Graue Tonne"] == "2027-01-22"
+
+    async def change(names):
+        options = hass.config_entries.options
+        types = ["Restabfall"]
+        result = await options.async_init(entry.entry_id)
+        result = await step(hass, result, {"abfalltypen": types}, options)
+        (key,) = result["data_schema"].schema
+        suggested = key.description["suggested_value"]
+        result = await step(hass, result, names, options)
+        result = await step(hass, result, {"Restabfall": 2}, options)
+        (key,) = result["data_schema"].schema
+        assert key.default() == "2027-01-22"  # Umbenennen ändert den Rhythmus nicht
+        await step(hass, result, {"Restabfall": key.default()}, options)
+        return suggested
+
+    assert await change({"Restabfall": "Restmüll"}) == "Graue Tonne"
+    assert state_of(hass, "sensor").state == "Restmüll in 18 Tagen"
+    # Geleertes Feld stellt den Namen des AWB wieder her.
+    assert await change({}) == "Restmüll"
+    assert state_of(hass, "sensor").state == "Restabfall in 18 Tagen"
 
 
 async def test_flow_errors_and_duplicate(hass, awb):
@@ -201,5 +240,6 @@ async def test_flow_errors_and_duplicate(hass, awb):
     assert awb[0].call_args.args[0].house_number == "3"
     assert awb[0].call_args.args[0].suffix == "a"
     result = await step(hass, result, {"abfalltypen": ["Bio"]})
+    result = await step(hass, result, {})
     await step(hass, result, {"Bio": 1})
     assert (await to_types(hass))["reason"] == "already_configured"

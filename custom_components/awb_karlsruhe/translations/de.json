@@ -26,6 +26,10 @@
           "abfalltypen": "Abfalltypen"
         }
       },
+      "names": {
+        "title": "Namen",
+        "description": "Wie sollen die Abfalltypen im Kalender und im Sensor heißen? Leere Felder behalten den Namen des AWB."
+      },
       "intervals": {
         "title": "Rhythmus",
         "description": "Jeder wievielte Termin soll in den Kalender? 1 = jeder Termin, 2 = jeder zweite, 3 = jeder dritte usw."
@@ -55,6 +59,10 @@
         "data": {
           "abfalltypen": "Abfalltypen"
         }
+      },
+      "names": {
+        "title": "Namen",
+        "description": "Wie sollen die Abfalltypen im Kalender und im Sensor heißen? Leere Felder behalten den Namen des AWB."
       },
       "intervals": {
         "title": "Rhythmus",
