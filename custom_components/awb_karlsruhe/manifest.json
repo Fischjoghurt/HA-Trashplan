@@ -1,0 +1,11 @@
+{
+  "domain": "awb_karlsruhe",
+  "name": "AWB Landkreis Karlsruhe Abfuhrtermine",
+  "codeowners": [],
+  "config_flow": true,
+  "documentation": "https://www.awb-landkreis-karlsruhe.de/2841344.html",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "requirements": [],
+  "version": "1.0.0"
+}

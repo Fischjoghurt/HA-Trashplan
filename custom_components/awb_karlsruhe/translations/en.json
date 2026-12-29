@@ -1,0 +1,87 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Town",
+        "description": "Set up waste collections by AWB Landkreis Karlsruhe.",
+        "data": {
+          "ort": "Town"
+        }
+      },
+      "address": {
+        "title": "Address",
+        "data": {
+          "strasse": "Street",
+          "hausnummer": "House number",
+          "hausnummerzusatz": "House number suffix"
+        },
+        "data_description": {
+          "hausnummerzusatz": "For example a or 1/2. Leave empty if there is none."
+        }
+      },
+      "types": {
+        "title": "Waste types",
+        "description": "Which waste types should be added to the calendar?",
+        "data": {
+          "abfalltypen": "Waste types"
+        }
+      },
+      "intervals": {
+        "title": "Interval",
+        "description": "Which collections should be added? 1 = every, 2 = every second, 3 = every third and so on."
+      },
+      "start": {
+        "title": "First collection",
+        "description": "Which collection should the count start with? It is added to the calendar, then every second, third and so on."
+      }
+    },
+    "error": {
+      "cannot_connect": "The AWB server is unreachable or sent an unexpected response.",
+      "unknown_house_number": "No bins are registered at this house number. Please pick one from the list.",
+      "invalid_address": "AWB does not know this address.",
+      "no_collections": "There are currently no collections for this address.",
+      "no_types": "Please select at least one waste type."
+    },
+    "abort": {
+      "cannot_connect": "The AWB server is unreachable or sent an unexpected response.",
+      "already_configured": "This address is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "types": {
+        "title": "Waste types",
+        "description": "Which waste types should be added to the calendar?",
+        "data": {
+          "abfalltypen": "Waste types"
+        }
+      },
+      "intervals": {
+        "title": "Interval",
+        "description": "Which collections should be added? 1 = every, 2 = every second, 3 = every third and so on."
+      },
+      "start": {
+        "title": "First collection",
+        "description": "Which collection should the count start with? It is added to the calendar, then every second, third and so on."
+      }
+    },
+    "error": {
+      "no_types": "Please select at least one waste type."
+    },
+    "abort": {
+      "not_loaded": "The integration is not loaded. Please try again later."
+    }
+  },
+  "entity": {
+    "calendar": {
+      "abfuhrtermine": {
+        "name": "Collections"
+      }
+    },
+    "sensor": {
+      "naechste_abholung": {
+        "name": "Next collection"
+      }
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "entity": {
+    "calendar": { "abfuhrtermine": { "default": "mdi:calendar-clock" } },
+    "sensor": { "naechste_abholung": { "default": "mdi:trash-can" } }
+  }
+}

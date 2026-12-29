@@ -1,0 +1,87 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Ort",
+        "description": "Abfuhrtermine des AWB Landkreis Karlsruhe einrichten.",
+        "data": {
+          "ort": "Ort"
+        }
+      },
+      "address": {
+        "title": "Adresse",
+        "data": {
+          "strasse": "Straße",
+          "hausnummer": "Hausnummer",
+          "hausnummerzusatz": "Hausnummerzusatz"
+        },
+        "data_description": {
+          "hausnummerzusatz": "Zum Beispiel a oder 1/2. Leer lassen, wenn es keinen gibt."
+        }
+      },
+      "types": {
+        "title": "Abfalltypen",
+        "description": "Welche Abfalltypen sollen in den Kalender?",
+        "data": {
+          "abfalltypen": "Abfalltypen"
+        }
+      },
+      "intervals": {
+        "title": "Rhythmus",
+        "description": "Jeder wievielte Termin soll in den Kalender? 1 = jeder Termin, 2 = jeder zweite, 3 = jeder dritte usw."
+      },
+      "start": {
+        "title": "Starttermin",
+        "description": "Mit welchem Termin soll die Zählung beginnen? Dieser Termin kommt in den Kalender, danach jeder zweite, dritte usw."
+      }
+    },
+    "error": {
+      "cannot_connect": "Der AWB-Server ist nicht erreichbar oder antwortet unerwartet.",
+      "unknown_house_number": "Unter dieser Hausnummer sind keine Behälter angemeldet. Bitte eine Hausnummer aus der Liste wählen.",
+      "invalid_address": "Der AWB kennt diese Adresse nicht.",
+      "no_collections": "Für diese Adresse gibt es zurzeit keine Termine.",
+      "no_types": "Bitte mindestens einen Abfalltyp wählen."
+    },
+    "abort": {
+      "cannot_connect": "Der AWB-Server ist nicht erreichbar oder antwortet unerwartet.",
+      "already_configured": "Diese Adresse ist bereits eingerichtet."
+    }
+  },
+  "options": {
+    "step": {
+      "types": {
+        "title": "Abfalltypen",
+        "description": "Welche Abfalltypen sollen in den Kalender?",
+        "data": {
+          "abfalltypen": "Abfalltypen"
+        }
+      },
+      "intervals": {
+        "title": "Rhythmus",
+        "description": "Jeder wievielte Termin soll in den Kalender? 1 = jeder Termin, 2 = jeder zweite, 3 = jeder dritte usw."
+      },
+      "start": {
+        "title": "Starttermin",
+        "description": "Mit welchem Termin soll die Zählung beginnen? Dieser Termin kommt in den Kalender, danach jeder zweite, dritte usw."
+      }
+    },
+    "error": {
+      "no_types": "Bitte mindestens einen Abfalltyp wählen."
+    },
+    "abort": {
+      "not_loaded": "Die Integration ist gerade nicht geladen. Bitte später erneut versuchen."
+    }
+  },
+  "entity": {
+    "calendar": {
+      "abfuhrtermine": {
+        "name": "Abfuhrtermine"
+      }
+    },
+    "sensor": {
+      "naechste_abholung": {
+        "name": "Nächste Abholung"
+      }
+    }
+  }
+}
