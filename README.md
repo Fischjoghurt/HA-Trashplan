@@ -5,13 +5,34 @@ und stellt sie als Kalender und Sensor bereit. Benötigt Home Assistant 2025.8 o
 
 ## Installation
 
+### Über HACS (empfohlen)
+
+Voraussetzung: [HACS](https://hacs.xyz/docs/use/) ist in Home Assistant eingerichtet.
+
+[![In HACS öffnen](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Fischjoghurt&repository=HA-Trashplan&category=integration)
+
+Entweder den Knopf oben benutzen oder das Repository von Hand hinzufügen:
+
+1. In Home Assistant **HACS** öffnen.
+2. Oben rechts auf die drei Punkte und dann auf **Benutzerdefinierte Repositories** klicken.
+3. Als Repository `https://github.com/Fischjoghurt/HA-Trashplan` eintragen, als Typ
+   **Integration** wählen und hinzufügen.
+4. In HACS nach „AWB Landkreis Karlsruhe“ suchen, den Eintrag öffnen und
+   **Herunterladen** wählen.
+5. Home Assistant neu starten.
+
+Updates erscheinen danach in HACS. Nach jedem Update Home Assistant neu starten.
+
+### Von Hand
+
 1. Den Ordner `custom_components/awb_karlsruhe` nach `config/custom_components/` von
    Home Assistant kopieren.
 2. Home Assistant neu starten.
-3. **Einstellungen → Geräte & Dienste → Integration hinzufügen** und nach
-   „AWB Landkreis Karlsruhe“ suchen.
 
 ## Einrichtung
+
+Unter **Einstellungen → Geräte & Dienste → Integration hinzufügen** nach
+„AWB Landkreis Karlsruhe“ suchen. Dann:
 
 1. Ort, Straße und Hausnummer wählen.
 2. Abfalltypen wählen, die in den Kalender sollen.

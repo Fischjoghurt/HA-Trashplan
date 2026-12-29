@@ -1,11 +1,14 @@
 {
   "domain": "awb_karlsruhe",
   "name": "AWB Landkreis Karlsruhe Abfuhrtermine",
-  "codeowners": [],
+  "codeowners": [
+    "@Fischjoghurt"
+  ],
   "config_flow": true,
-  "documentation": "https://www.awb-landkreis-karlsruhe.de/2841344.html",
+  "documentation": "https://github.com/Fischjoghurt/HA-Trashplan",
   "integration_type": "service",
   "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/Fischjoghurt/HA-Trashplan/issues",
   "requirements": [],
   "version": "1.0.0"
 }
