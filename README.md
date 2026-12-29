@@ -71,3 +71,7 @@ Kalender und Sensor berücksichtigen nur die gewählten Abfalltypen und Rhythmen
 pip install -r requirements_test.txt
 pytest
 ```
+
+## Lizenz
+
+[MIT](LICENSE)
